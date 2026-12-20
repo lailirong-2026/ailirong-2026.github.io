@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7F3">
+<title>恋爱动物人格 · 原创趣味自测</title>
+<style>
+:root{
+  --bg:#FFF7F3;
+  --bg-2:#FDEEEA;
+  --surface:#FFFFFF;
+  --ink:#4A3340;
+  --ink-soft:#8B7480;
+  --primary:#D16B7C;
+  --primary-deep:#B85164;
+  --primary-soft:#FBE4E6;
+  --accent:#E9A178;
+  --sage:#86A98B;
+  --line:#F0DDE0;
+  --shadow:0 18px 50px rgba(120,70,85,.13);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(700px 420px at 8% -8%, #FFE7E2 0%, rgba(255,231,226,0) 70%),
+    radial-gradient(620px 420px at 100% 8%, #FDEBD9 0%, rgba(253,235,217,0) 70%),
+    radial-gradient(520px 380px at 50% 110%, #F6E9EF 0%, rgba(246,233,239,0) 70%);
+  background-attachment:fixed;
+}
+button{font-family:inherit}
+.app{max-width:860px;margin:0 auto;padding:26px 18px 70px;position:relative;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.screen{display:none;animation:fade .38s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---------- 通用按钮 ---------- */
+.btn{
+  border:0;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:#fff;box-shadow:0 10px 24px rgba(209,107,124,.32)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(209,107,124,.42)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary-deep)}
+.btn-lg{padding:17px 34px;font-size:18px;border-radius:16px;min-height:56px}
+.btn[hidden]{display:none}
+.link-btn{background:none;border:0;color:var(--ink-soft);font-size:14px;cursor:pointer;padding:8px 10px;border-radius:10px;transition:color .2s}
+.link-btn:hover{color:var(--primary-deep);background:var(--primary-soft)}
+
+/* ---------- 首页 ---------- */
+.home-card{
+  background:linear-gradient(160deg,#fff 0%,#FFF9F7 100%);
+  border:1px solid #fff;border-radius:30px;box-shadow:var(--shadow);
+  padding:44px 40px 38px;text-align:center;position:relative;overflow:hidden;
+}
+.home-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(209,107,124,.07) 1.4px, transparent 1.4px);
+  background-size:22px 22px;opacity:.6;
+}
+.home-card>*{position:relative}
+.eyebrow{
+  display:inline-block;background:var(--primary-soft);color:var(--primary-deep);
+  font-size:13px;font-weight:700;letter-spacing:.08em;padding:8px 16px;border-radius:999px;
+}
+h1{font-size:42px;line-height:1.25;margin:20px 0 14px;letter-spacing:-.01em}
+h1 .hl{color:var(--primary);white-space:nowrap;background:linear-gradient(transparent 70%,#FBE0C9 70%);padding:0 3px}
+.lead{color:var(--ink-soft);font-size:16px;line-height:1.8;margin:0 auto 8px;max-width:520px}
+.hero-art{height:190px;display:flex;align-items:center;justify-content:center;margin:6px 0 4px;position:relative}
+.hero-art .animal-box{width:132px;height:132px;filter:drop-shadow(0 12px 16px rgba(120,70,85,.16))}
+.hero-art .hero-dog{transform:translateX(26px) rotate(-6deg)}
+.hero-art .hero-cat{transform:translateX(-26px) rotate(6deg)}
+.hero-art .heart{position:absolute;width:58px;height:52px;top:38px;left:50%;transform:translateX(-50%);animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}15%{transform:translateX(-50%) scale(1.14)}30%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.08)}}
+.animal-svg{width:100%;height:100%;display:block}
+.features{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 26px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;min-width:132px;text-align:left}
+.feat b{display:block;font-size:14px}
+.feat small{display:block;color:var(--ink-soft);font-size:12px;margin-top:3px}
+.feat i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.disclaimer{color:var(--ink-soft);font-size:12px;margin:22px 0 0;line-height:1.6}
+
+/* ---------- 答题页 ---------- */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.quiz-count{font-size:14px;color:var(--ink-soft);font-weight:700}
+.progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.progress-track{flex:1;height:10px;background:#F6E5E6;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .4s cubic-bezier(.4,0,.2,1)}
+.progress-label{font-size:12px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nav-wrap{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:16px}
+.nav-dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dot{
+  width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+  color:var(--ink-soft);font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;
+  display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;
+}
+.dot:hover{border-color:var(--primary);color:var(--primary-deep)}
+.dot.answered{background:var(--primary-soft);border-color:#F3C9CF;color:var(--primary-deep)}
+.dot.current{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(209,107,124,.3)}
+.q-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 36px 30px;border:1px solid #fff}
+.q-badge{display:inline-block;background:var(--primary-soft);color:var(--primary-deep);font-size:13px;font-weight:800;letter-spacing:.06em;padding:7px 14px;border-radius:999px}
+.q-text{font-size:23px;line-height:1.5;margin:16px 0 24px;font-weight:800}
+.options{display:grid;gap:12px}
+.option{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;
+  font-size:15px;line-height:1.6;color:var(--ink);transition:all .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.option:hover{border-color:#E9A9B4;background:#FFFBFA;transform:translateX(3px)}
+.option .badge{
+  flex:0 0 34px;height:34px;border-radius:11px;background:#F8F0F0;color:var(--ink-soft);
+  font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .18s;
+}
+.option.selected{border-color:var(--primary);background:#FFF5F5;box-shadow:0 6px 18px rgba(209,107,124,.1)}
+.option.selected .badge{background:var(--primary);color:#fff}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.quiz-actions{display:flex;justify-content:space-between;gap:14px;margin-top:22px}
+.quiz-actions .btn{min-width:140px}
+
+/* ---------- 结果页 ---------- */
+.result-head{
+  background:linear-gradient(150deg,#fff,#FFF4F1);border:1px solid #fff;border-radius:28px;
+  box-shadow:var(--shadow);padding:32px 30px;display:flex;gap:26px;align-items:center;
+}
+.result-art{width:150px;height:150px;flex:0 0 150px;filter:drop-shadow(0 12px 18px rgba(120,70,85,.18))}
+.result-title{flex:1;min-width:0}
+.result-kicker{font-size:13px;color:var(--ink-soft);font-weight:700;letter-spacing:.06em}
+.result-name{font-size:34px;margin:6px 0 2px;font-weight:900;line-height:1.2}
+.result-name span{font-size:20px;color:var(--primary-deep);margin-left:8px;font-weight:800}
+.result-tag{display:inline-block;background:var(--primary-soft);color:var(--primary-deep);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-top:8px}
+.match-row{display:flex;align-items:center;gap:14px;margin-top:18px}
+.match-ring{width:62px;height:62px;border-radius:50%;flex:0 0 62px;display:flex;align-items:center;justify-content:center;position:relative}
+.match-ring::after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
+.match-ring b{position:relative;z-index:1;font-size:15px;font-variant-numeric:tabular-nums}
+.match-note{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.result-desc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:16px;font-size:15px;line-height:1.85}
+.section-title{font-size:18px;font-weight:900;margin:28px 4px 12px;display:flex;align-items:center;gap:9px}
+.section-title::before{content:"";width:5px;height:20px;border-radius:5px;background:var(--primary)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.info-card h3{font-size:15px;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.info-card h3 .ico{width:24px;height:24px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.info-card p{font-size:14px;line-height:1.8;color:#5E4A55;margin:0}
+.dim-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:12px}
+.dim-top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:12px}
+.dim-top em{font-style:normal;color:var(--primary-deep)}
+.dim-track{height:12px;border-radius:999px;background:#F2E7EA;position:relative;overflow:hidden}
+.dim-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--primary));transition:width .7s ease}
+.dim-ends{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:12px;margin-top:8px}
+.break-row{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:14px}
+.break-row .bname{width:92px;flex:0 0 92px;font-weight:700}
+.break-row .btrack{flex:1;height:10px;background:#F2E7EA;border-radius:999px;overflow:hidden}
+.break-row .bfill{height:100%;border-radius:999px;transition:width .7s ease}
+.break-row .bval{width:42px;text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.advice-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 22px 16px}
+.advice-item{display:flex;gap:13px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.75}
+.advice-item:last-child{border-bottom:0}
+.advice-item .num{flex:0 0 26px;height:26px;border-radius:9px;background:var(--primary-soft);color:var(--primary-deep);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.match-box{background:linear-gradient(120deg,#FFF6F0,#FDECEA);border:1px solid #F7DED8;border-radius:18px;padding:18px 22px;font-size:14px;line-height:1.8}
+.note-box{font-size:12px;color:var(--ink-soft);line-height:1.7;background:#FAF4F5;border-radius:14px;padding:14px 18px;margin-top:18px}
+.result-actions{display:flex;justify-content:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.result-actions .btn{min-width:170px}
+
+/* ---------- 提示条 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:99;
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:14px;font-size:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:all .28s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:640px){
+  body{background-attachment:scroll}
+  .app{padding:16px 14px 54px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .home-card{padding:30px 20px 26px;border-radius:24px}
+  h1{font-size:31px}
+  .lead{font-size:14px}
+  .hero-art{height:158px}
+  .hero-art .animal-box{width:108px;height:108px}
+  .hero-art .heart{width:46px;height:42px;top:30px}
+  .features{gap:8px}
+  .feat{flex:1 1 42%;min-width:0;padding:10px 12px}
+  .btn-lg{width:100%;font-size:17px}
+  .q-card{padding:24px 20px 22px;border-radius:20px}
+  .q-text{font-size:19px;margin:14px 0 20px}
+  .option{padding:14px 14px;font-size:14px;gap:11px;line-height:1.55}
+  .option .badge{flex-basis:30px;height:30px}
+  .quiz-actions{gap:10px}
+  .quiz-actions .btn{flex:1;min-width:0;padding:13px 10px;font-size:15px}
+  .dot{width:29px;height:29px;font-size:12px;border-radius:9px}
+  .result-head{flex-direction:column;text-align:center;padding:26px 20px;gap:14px}
+  .result-art{width:126px;height:126px;flex-basis:126px}
+  .result-name{font-size:29px}
+  .match-row{justify-content:center}
+  .grid-2{grid-template-columns:1fr}
+  .result-desc{padding:18px}
+  .result-actions{flex-direction:column}
+  .result-actions .btn{width:100%}
+}
+@media(max-width:360px){
+  .quiz-count{font-size:12px}
+  .nav-dots{gap:6px}
+  .dot{width:26px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ 首页 ============ -->
+  <section id="home" class="screen active">
+    <div class="home-card">
+      <div class="eyebrow">原创恋爱人格自测 · 15 题 · 约 3 分钟</div>
+      <h1>你的恋爱，<br>是哪种<span class="hl">动物</span>？</h1>
+      <p class="lead">用动物的性格，照见你在亲密关系里的样子。<br>15 道具体情境题，找到属于你的恋爱动物人格。</p>
+      <div class="hero-art" id="heroArt"></div>
+      <div class="features">
+        <div class="feat"><b><i style="background:var(--accent)"></i>情境具体</b><small>好回答，不纠结</small></div>
+        <div class="feat"><b><i style="background:var(--primary)"></i>结果可解释</b><small>看得见的计分</small></div>
+        <div class="feat"><b><i style="background:var(--sage)"></i>随时修改</b><small>改完自动重算</small></div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="startBtn">开始测试 <span aria-hidden="true">→</span></button>
+      <button class="btn btn-ghost" id="resumeBtn" hidden>继续上次测试</button>
+      <p class="disclaimer">本测评为原创趣味自评，用于自我觉察与娱乐，不构成专业心理诊断或情感建议。</p>
+    </div>
+  </section>
+
+  <!-- ============ 答题页 ============ -->
+  <section id="quiz" class="screen">
+    <div class="quiz-top">
+      <button class="link-btn" id="toHomeBtn">← 返回首页</button>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="link-btn" id="jumpBtn" style="color:var(--primary-deep);font-weight:700" hidden>看结果 →</button>
+        <div class="quiz-count" id="qCount">第 1 / 15 题</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">已答 0 / 15</div>
+    </div>
+    <div class="nav-wrap"><div class="nav-dots" id="navDots"></div></div>
+    <div class="q-card" id="qCard">
+      <div class="q-badge" id="qBadge">Q1</div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="quiz-actions">
+      <button class="btn btn-ghost" id="prevBtn">← 上一题</button>
+      <button class="btn btn-primary" id="nextBtn">下一题 →</button>
+    </div>
+  </section>
+
+  <!-- ============ 结果页 ============ -->
+  <section id="result" class="screen">
+    <div id="resultContent"></div>
+    <div class="result-actions">
+      <button class="btn btn-ghost" id="editBtn">← 返回修改答案</button>
+      <button class="btn btn-primary" id="restartBtn">重新测试 ↻</button>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====================== 数据 ====================== */
+const ANIMALS = {
+  dog: {
+    name:'小狗系', title:'暖阳陪伴型', tag:'忠诚 · 热情 · 黏人', color:'#D98B4A',
+    desc:'你是恋爱里的小太阳。一旦认定一个人，就愿意把时间和心思都交出去——喜欢黏在一起，喜欢被回应。对方一句「我也想你」，就能让你安心一整天。',
+    strength:'真诚、愿意付出，让对方很有安全感；你让爱情有温度。',
+    blind:'容易过度投入、患得患失，边界感偏弱。对方一忙，你就容易胡思乱想。',
+    advice:[
+      '把「你怎么不理我」换成「我有点想你」——表达需要，而不是指责。',
+      '给对方留一点呼吸的空间，也把注意力分一些回自己身上。',
+      '保留自己的朋友和爱好，你的热情才会持续、也更有魅力。'
+    ],
+    match:'稳定、愿意回应的人。被明确确认过的关系，会让你最安心。'
+  },
+  fox: {
+    name:'狐狸系', title:'自由炽热型', tag:'聪明 · 有趣 · 神秘', color:'#DE7446',
+    desc:'你是爱情里的玩家，也是艺术家。你热烈、有趣，能持续制造新鲜感；但你同时需要自由，不喜欢被时间表推着走。忽远忽近，有时是你无意识的保护色。',
+    strength:'有趣、有魅力，懂得让关系保鲜；你让爱情不无聊。',
+    blind:'忽冷忽热、不愿给确定答案，容易让在意你的人没有安全感。',
+    advice:[
+      '喜欢就大方说出来，别让「若即若离」变成对方心里的负担。',
+      '给承诺一点确定性——说清楚边界，关系反而更自由。',
+      '和对方约好各自的独处时间，把「需要空间」提前讲明白。'
+    ],
+    match:'独立、有幽默感、不黏人的人；势均力敌最让你心动。'
+  },
+  cat: {
+    name:'猫咪系', title:'独立慢热型', tag:'清醒 · 慢热 · 有边界', color:'#A496B4',
+    desc:'你像一只猫，习惯按自己的节奏来。慢热、独处、不讨好，是你给自己的保护；但一旦真正信任一个人，你也会安静地黏人，只是很少说出来。',
+    strength:'清醒自持，不会因恋爱迷失自己；你的边界感让关系更健康。',
+    blind:'过于疏离、不擅长表达，容易让对方觉得「猜不透你在想什么」。',
+    advice:[
+      '试着主动说一句「我想你了」——小小的主动不会让你失去自我。',
+      '给对方可预期的回应，别让沉默被误读成冷淡。',
+      '把你的边界讲出来，而不是期待对方自己猜到。'
+    ],
+    match:'尊重空间、情绪稳定的人；不打扰就是最好的温柔。'
+  },
+  deer: {
+    name:'小鹿系', title:'温柔守护型', tag:'细腻 · 体贴 · 谨慎', color:'#C79A6E',
+    desc:'你是恋爱里最温柔的那一个。敏感、细心，记得对方说过的每件小事；你习惯用行动照顾人，却常常把自己的需求悄悄藏起来。',
+    strength:'体贴入微、稳定可靠，你让爱情有踏实的安全感。',
+    blind:'过度自责、习惯讨好，受了委屈也不说，情绪容易一点点积压。',
+    advice:[
+      '练习说出一个小需求——亲密不是靠猜出来的。',
+      '争执时先讲感受，而不是第一时间把错都揽到自己身上。',
+      '你的付出值得被看见，别把所有温柔都留给别人。'
+    ],
+    match:'真诚、懂得珍惜、愿意主动靠近你的人。'
+  }
+};
+
+const ORDER = ['dog','fox','cat','deer'];
+const LABEL = ['A','B','C','D'];
+
+/* 每题四个选项，每个选项恰好对应一种动物；选项顺序已打散，避免位置偏差 */
+const QUESTIONS = [
+  {q:'第一次约会，你更倾向于？', o:[
+    ['dog','早早到场，热情地安排好一整天的行程'],
+    ['fox','挑一个有惊喜感的地方，边玩边聊'],
+    ['cat','选个舒服的咖啡馆，聊得来就多待一会儿'],
+    ['deer','有点紧张，提前想好要说什么，怕冷场']]},
+  {q:'给喜欢的人发消息，你的节奏是？', o:[
+    ['cat','看心情，想独处的时候不回也没关系'],
+    ['dog','想到就发，看到就秒回，恨不得一直聊'],
+    ['deer','反复斟酌措辞，确认不会说错才发出去'],
+    ['fox','有话聊就聊，也享受偶尔「消失」的神秘感']]},
+  {q:'吵架之后，你通常会？', o:[
+    ['fox','先冷静一下，想清楚再理性沟通'],
+    ['deer','默默自责，用行动弥补而不是争辩'],
+    ['dog','主动求和，先把关系修复好再说'],
+    ['cat','需要一个人消化情绪，之后再谈']]},
+  {q:'理想中的周末是？', o:[
+    ['deer','安静待在一起，哪怕不说话也很安心'],
+    ['cat','各忙各的，晚上一起吃顿饭就很幸福'],
+    ['fox','一起探店或短途旅行，但也要各自留点时间'],
+    ['dog','黏在一起，做饭、看剧、逛街，去哪都一起']]},
+  {q:'对方很久没回消息，你的第一反应是？', o:[
+    ['dog','有点着急，忍不住问是不是出了什么事'],
+    ['fox','先忙自己的，等对方出现时再问'],
+    ['cat','没什么，本来就不喜欢被随时打扰'],
+    ['deer','暗自担心，是不是自己哪句话说错了']]},
+  {q:'在一段关系里，你最看重的是？', o:[
+    ['cat','尊重与空间，不被束缚'],
+    ['deer','稳定与真诚，细水长流'],
+    ['dog','陪伴与回应，被需要让我安心'],
+    ['fox','新鲜感与默契，能一起成长']]},
+  {q:'认识新朋友时，你给人的印象更接近？', o:[
+    ['fox','有趣多变，聊天总有新花样'],
+    ['dog','热情开朗，很快就能和谁都打成一片'],
+    ['cat','慢热高冷，熟了之后才展现另一面'],
+    ['deer','温柔腼腆，安静却让人想靠近']]},
+  {q:'对方送你一份你没预期的礼物，你会？', o:[
+    ['deer','又感动又不好意思，会好好珍藏'],
+    ['fox','好奇对方的心思，很喜欢这种小惊喜'],
+    ['dog','特别开心，立刻想分享给朋友'],
+    ['cat','收下并道谢，但更在意它是否符合自己的喜好']]},
+  {q:'当关系进入平淡期，你倾向于？', o:[
+    ['dog','主动制造相处机会，把日子填满'],
+    ['cat','接受平淡，给彼此一点呼吸的空间'],
+    ['deer','用细节表达关心，慢慢把日子焐热'],
+    ['fox','提议新鲜活动，制造一点仪式感']]},
+  {q:'你通常会怎样表达喜欢？', o:[
+    ['fox','用俏皮的玩笑和暗号，带一点若即若离'],
+    ['deer','小心翼翼地暗示，怕太冒失'],
+    ['cat','记在心里，行动多于言语'],
+    ['dog','直接说出来，让对方明确知道']]},
+  {q:'和恋人在一起时，你更希望？', o:[
+    ['cat','各有一片天地，相聚时珍惜当下'],
+    ['dog','时间都在一起，去哪儿都带上对方'],
+    ['fox','一起体验世界，但保留自己的朋友圈'],
+    ['deer','有一个稳定的小世界，两个人慢慢经营']]},
+  {q:'如果对方想独处几天，你会？', o:[
+    ['deer','尊重，但会有点失落，选择默默等待'],
+    ['cat','完全没问题，我本来就需要自己的时间'],
+    ['fox','正好也做自己的事，互不打扰挺好'],
+    ['dog','理解，但会忍不住联系，怕被疏远']]},
+  {q:'你觉得一段感情里最浪漫的事是？', o:[
+    ['dog','每天醒来都能看到对方的消息'],
+    ['fox','一次说走就走的旅行，或意料之外的惊喜'],
+    ['deer','记住我说过的小事，然后悄悄实现'],
+    ['cat','两个人沉默也不尴尬的那种自在']]},
+  {q:'面对未来的规划，你更倾向？', o:[
+    ['fox','边走边看，为自己保留选择权'],
+    ['cat','顺其自然，不想被时间表推着走'],
+    ['dog','早点确定关系，一起规划每一步'],
+    ['deer','谨慎推进，确认稳妥之后才往前走']]},
+  {q:'朋友说你恋爱时最大的特点是？', o:[
+    ['cat','独立清醒，不会因为恋爱迷失自己'],
+    ['deer','体贴入微，把对方照顾得很好'],
+    ['dog','一旦认定就全心投入，又黏又甜'],
+    ['fox','充满魅力，总让对方捉摸不透']]}
+];
+
+const TOTAL = QUESTIONS.length;
+let answers = new Array(TOTAL).fill(null);
+let current = 0;
+
+/* ====================== 插画（原创 SVG） ====================== */
+function animalSVG(key){
+  const s = {
+    dog:`<ellipse cx="21" cy="43" rx="12" ry="23" fill="#C68A4E" transform="rotate(-18 21 43)"/>
+      <ellipse cx="79" cy="43" rx="12" ry="23" fill="#C68A4E" transform="rotate(18 79 43)"/>
+      <ellipse cx="50" cy="55" rx="35" ry="33" fill="#E9B978"/>
+      <ellipse cx="50" cy="68" rx="19" ry="15" fill="#F7DEB8"/>
+      <circle cx="38" cy="52" r="4.2" fill="#4A3340"/><circle cx="62" cy="52" r="4.2" fill="#4A3340"/>
+      <circle cx="39.2" cy="50.8" r="1.4" fill="#fff"/><circle cx="63.2" cy="50.8" r="1.4" fill="#fff"/>
+      <ellipse cx="50" cy="65" rx="6" ry="4.6" fill="#4A3340"/>
+      <path d="M43 73 Q50 80 57 73" fill="none" stroke="#4A3340" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="50" cy="79" rx="6" ry="4" fill="#E8848C"/>`,
+    fox:`<polygon points="18,16 42,34 24,48" fill="#CF6238"/><polygon points="82,16 58,34 76,48" fill="#CF6238"/>
+      <path d="M50 18 C78 18 88 42 84 64 C80 84 66 92 50 92 C34 92 20 84 16 64 C12 42 22 18 50 18Z" fill="#E98450"/>
+      <ellipse cx="50" cy="70" rx="22" ry="19" fill="#FBE6D2"/>
+      <circle cx="39" cy="55" r="3.8" fill="#4A3340"/><circle cx="61" cy="55" r="3.8" fill="#4A3340"/>
+      <ellipse cx="50" cy="69" rx="5" ry="3.8" fill="#4A3340"/>
+      <path d="M44 77 Q50 83 56 77" fill="none" stroke="#4A3340" stroke-width="2.4" stroke-linecap="round"/>`,
+    cat:`<polygon points="22,40 25,13 47,29" fill="#A496B4"/><polygon points="78,40 75,13 53,29" fill="#A496B4"/>
+      <ellipse cx="50" cy="57" rx="35" ry="33" fill="#BCAEC9"/>
+      <circle cx="38" cy="55" r="4" fill="#4A3340"/><circle cx="62" cy="55" r="4" fill="#4A3340"/>
+      <path d="M45 67 Q50 72 55 67" fill="none" stroke="#4A3340" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M48 68 L48 72 Q50 75 52 72 L52 68 Z" fill="#E8848C"/>
+      <path d="M30 65 L14 61 M30 70 L14 72 M70 65 L86 61 M70 70 L86 72" stroke="#8B7D99" stroke-width="1.8" stroke-linecap="round"/>`,
+    deer:`<path d="M36 30 Q26 16 30 6 M30 18 Q20 12 22 4 M64 30 Q74 16 70 6 M70 18 Q80 12 78 4" fill="none" stroke="#9A6B45" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="58" rx="34" ry="32" fill="#CDA37A"/><ellipse cx="50" cy="70" rx="16" ry="13" fill="#EFD3AF"/>
+      <circle cx="38" cy="55" r="4.2" fill="#4A3340"/><circle cx="62" cy="55" r="4.2" fill="#4A3340"/>
+      <circle cx="39.2" cy="53.8" r="1.4" fill="#fff"/><circle cx="63.2" cy="53.8" r="1.4" fill="#fff"/>
+      <ellipse cx="50" cy="68" rx="6" ry="4.5" fill="#6E4A3A"/>
+      <path d="M44 76 Q50 81 56 76" fill="none" stroke="#6E4A3A" stroke-width="2.2" stroke-linecap="round"/>`
+  }[key];
+  return '<svg class="animal-svg" viewBox="0 0 100 100" aria-hidden="true">'+s+'</svg>';
+}
+
+function initArt(){
+  document.getElementById('heroArt').innerHTML =
+    '<div class="animal-box hero-dog">'+animalSVG('dog')+'</div>'+
+    '<svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 82 C10 54 2 34 14 20 C28 4 46 14 50 28 C54 14 72 4 86 20 C98 34 90 54 50 82Z" fill="#E8848C"/></svg>'+
+    '<div class="animal-box hero-cat">'+animalSVG('cat')+'</div>';
+}
+
+/* ====================== 界面切换 ====================== */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
+  window.scrollTo({top:0,behavior:'auto'});
+}
+
+let toastTimer=null;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+/* ====================== 答题逻辑 ====================== */
+function answeredCount(){ return answers.filter(a=>a!==null).length; }
+
+function updateProgress(){
+  const n=answeredCount();
+  document.getElementById('progressFill').style.width=(n/TOTAL*100)+'%';
+  document.getElementById('progressLabel').textContent='已答 '+n+' / '+TOTAL;
+  document.getElementById('jumpBtn').hidden=(n<TOTAL);
+}
+
+function renderNav(){
+  document.getElementById('navDots').innerHTML = answers.map((a,i)=>
+    '<button class="dot'+(a?' answered':'')+(i===current?' current':'')+'" data-i="'+i+'" title="第 '+(i+1)+' 题'+(a?'（已答）':'（未答）')+'">'+(i+1)+'</button>'
+  ).join('');
+}
+
+function renderQuestion(){
+  document.getElementById('qCount').textContent='第 '+(current+1)+' / '+TOTAL+' 题';
+  document.getElementById('qBadge').textContent='Q'+(current+1);
+  document.getElementById('qText').textContent=QUESTIONS[current].q;
+  document.getElementById('options').innerHTML=QUESTIONS[current].o.map((o,i)=>
+    '<button class="option'+(answers[current]===o[0]?' selected':'')+'" data-a="'+o[0]+'">'+
+      '<span class="badge">'+LABEL[i]+'</span><span>'+o[1]+'</span></button>'
+  ).join('');
+  document.getElementById('prevBtn').disabled=(current===0);
+  document.getElementById('prevBtn').style.opacity=(current===0?'.45':'1');
+  document.getElementById('nextBtn').innerHTML=(current===TOTAL-1?'查看结果 →':'下一题 →');
+  updateProgress();renderNav();
+}
+
+function selectAnswer(key,el){
+  answers[current]=key;
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  updateProgress();renderNav();
+}
+
+function nextQuestion(){
+  if(!answers[current]){
+    toast('这道题还没选哦，请先选择一个答案～');
+    const card=document.getElementById('qCard');
+    card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    return;
+  }
+  if(current<TOTAL-1){current++;renderQuestion();}
+  else{finish();}
+}
+
+function prevQuestion(){
+  if(current>0){current--;renderQuestion();}
+}
+
+function finish(){
+  const missing=answers.map((a,i)=>a?null:i).filter(i=>i!==null);
+  if(missing.length){
+    toast('还有 '+missing.length+' 题未作答，已跳到第一道未答题');
+    current=missing[0];renderQuestion();return;
+  }
+  renderResult();showScreen('result');
+}
+
+/* ====================== 计分与结果 ====================== */
+function computeResult(){
+  const c={dog:0,fox:0,cat:0,deer:0};
+  answers.forEach(a=>{c[a]++;});          // 每题一票，票归该选项对应的动物
+  let max=Math.max(...ORDER.map(k=>c[k]));
+  let winners=ORDER.filter(k=>c[k]===max);
+
+  let type;
+  if(winners.length===1){type=winners[0];}
+  else{
+    /* 平票时用两个维度定向：靠近速度 = 小狗+狐狸 vs 猫咪+小鹿；
+                              空间需求 = 狐狸+猫咪 vs 小狗+小鹿 */
+    const eager=c.dog+c.fox, slow=c.cat+c.deer;
+    const space=c.fox+c.cat, together=c.dog+c.deer;
+    const x=eager>slow?'+':(slow>eager?'-':'0');
+    const y=space>together?'+':(together>space?'-':'0');
+    const quadrant={'+-':'dog','++':'fox','-+':'cat','--':'deer'};
+    type=quadrant[x+y] && winners.includes(quadrant[x+y]) ? quadrant[x+y] : winners[0];
+  }
+
+  return {
+    type, counts:c,
+    eagerPct:Math.round((c.dog+c.fox)/TOTAL*100),
+    spacePct:Math.round((c.fox+c.cat)/TOTAL*100),
+    matchPct:Math.round(c[type]/TOTAL*100)
+  };
+}
+
+function renderResult(){
+  const r=computeResult(), a=ANIMALS[r.type];
+  const closeWord=r.eagerPct>=65?'偏主动热烈':(r.eagerPct>=40?'节奏适中':'偏慢热观察');
+  const spaceWord=r.spacePct>=65?'偏需要独处':(r.spacePct>=40?'弹性适中':'偏喜欢陪伴');
+
+  const breakHtml=ORDER.map(k=>
+    '<div class="break-row"><div class="bname" style="color:'+ANIMALS[k].color+'">'+ANIMALS[k].name+'</div>'+
+    '<div class="btrack"><div class="bfill" style="width:'+(r.counts[k]/TOTAL*100)+'%;background:'+ANIMALS[k].color+'"></div></div>'+
+    '<div class="bval">'+r.counts[k]+' 票</div></div>'
+  ).join('');
+
+  const adviceHtml=a.advice.map((t,i)=>
+    '<div class="advice-item"><span class="num">'+(i+1)+'</span><span>'+t+'</span></div>'
+  ).join('');
+
+  document.getElementById('resultContent').innerHTML=
+    '<div class="result-head">'+
+      '<div class="result-art">'+animalSVG(r.type)+'</div>'+
+      '<div class="result-title">'+
+        '<div class="result-kicker">你的恋爱动物人格是</div>'+
+        '<div class="result-name">'+a.name+'<span>'+a.title+'</span></div>'+
+        '<div class="result-tag">'+a.tag+'</div>'+
+        '<div class="match-row">'+
+          '<div class="match-ring" style="background:conic-gradient('+a.color+' '+r.matchPct+'%, #F0DDE0 0)"><b>'+r.matchPct+'%</b></div>'+
+          '<div class="match-note">在 '+TOTAL+' 道题中，有 <strong>'+r.counts[r.type]+' 道</strong>选择了它<br>是你的主导恋爱倾向</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="result-desc">'+a.desc+'</div>'+
+
+    '<div class="section-title">维度分析</div>'+
+    '<div class="dim-card">'+
+      '<div class="dim-top"><span>靠近速度</span><em>'+closeWord+' · '+r.eagerPct+'%</em></div>'+
+      '<div class="dim-track"><div class="dim-fill" style="width:'+r.eagerPct+'%"></div></div>'+
+      '<div class="dim-ends"><span>慢热观察</span><span>主动热烈</span></div>'+
+    '</div>'+
+    '<div class="dim-card">'+
+      '<div class="dim-top"><span>空间需求</span><em>'+spaceWord+' · '+r.spacePct+'%</em></div>'+
+      '<div class="dim-track"><div class="dim-fill" style="width:'+r.spacePct+'%"></div></div>'+
+      '<div class="dim-ends"><span>喜欢陪伴</span><span>需要独处</span></div>'+
+    '</div>'+
+
+    '<div class="section-title">得分明细</div>'+
+    '<div class="dim-card">'+breakHtml+
+      '<div class="dim-ends" style="margin-top:14px"><span>计分规则：每题 1 票，投给所选选项对应的动物；票数最多者胜出，平票按两维度定向决胜。</span></div>'+
+    '</div>'+
+
+    '<div class="section-title">优势与盲点</div>'+
+    '<div class="grid-2">'+
+      '<div class="info-card"><h3><span class="ico" style="background:var(--sage)">＋</span>你的优势</h3><p>'+a.strength+'</p></div>'+
+      '<div class="info-card"><h3><span class="ico" style="background:var(--accent)">!</span>需要留意</h3><p>'+a.blind+'</p></div>'+
+    '</div>'+
+
+    '<div class="section-title">行动建议</div>'+
+    '<div class="advice-box">'+adviceHtml+'</div>'+
+
+    '<div class="section-title">更容易契合的人</div>'+
+    '<div class="match-box">'+a.match+'</div>'+
+
+    '<div class="note-box">说明：这是原创趣味自评，结果完全由你的 '+TOTAL+' 个选择计算得出，不含随机成分，也不代表专业心理测评或诊断。关系会因人与情境而变化，把它当作一次自我觉察的起点就好。</div>';
+}
+
+/* ====================== 事件绑定 ====================== */
+function initEvents(){
+  document.getElementById('startBtn').addEventListener('click',()=>{
+    answers=new Array(TOTAL).fill(null);current=0;renderQuestion();showScreen('quiz');
+  });
+  document.getElementById('resumeBtn').addEventListener('click',()=>{
+    const i=answers.findIndex(a=>!a);
+    current=(i===-1?0:i);renderQuestion();showScreen('quiz');
+  });
+  document.getElementById('toHomeBtn').addEventListener('click',()=>{
+    document.getElementById('resumeBtn').hidden=(answeredCount()===0);
+    showScreen('home');
+  });
+  document.getElementById('options').addEventListener('click',e=>{
+    const opt=e.target.closest('.option');
+    if(opt)selectAnswer(opt.dataset.a,opt);
+  });
+  document.getElementById('navDots').addEventListener('click',e=>{
+    const d=e.target.closest('.dot');
+    if(d){current=Number(d.dataset.i);renderQuestion();}
+  });
+  document.getElementById('prevBtn').addEventListener('click',prevQuestion);
+  document.getElementById('nextBtn').addEventListener('click',nextQuestion);
+  document.getElementById('jumpBtn').addEventListener('click',finish);
+  document.getElementById('editBtn').addEventListener('click',()=>{
+    current=0;renderQuestion();showScreen('quiz');toast('已保留你的答案，改完点「查看结果」即可重算');
+  });
+  document.getElementById('restartBtn').addEventListener('click',()=>{
+    answers=new Array(TOTAL).fill(null);current=0;renderQuestion();showScreen('quiz');toast('已清空答案，重新开始');
+  });
+}
+
+initArt();initEvents();renderQuestion();
+</script>
+</body>
+</html>
